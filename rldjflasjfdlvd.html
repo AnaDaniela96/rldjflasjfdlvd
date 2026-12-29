@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Año Nuevo 2027</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 20%, #1a1a3e 0%, #0a0a1f 70%, #050510 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background 1.2s ease;
+  }
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+  }
+  .screen.active { opacity: 1; pointer-events: auto; }
+
+  /* Pantalla 1: Año Nuevo */
+  .glow {
+    font-size: clamp(2.6rem, 11vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #ffd700, #ff9a3c, #ffd700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255, 200, 80, 0.3);
+    animation: pop 1s ease;
+  }
+  .year {
+    font-size: clamp(4rem, 20vw, 11rem);
+    font-weight: 900;
+    margin-top: 6px;
+    color: #fff;
+    text-shadow: 0 0 60px rgba(120, 160, 255, 0.6);
+    animation: pop 1.1s ease;
+  }
+  .sub {
+    margin-top: 14px;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    opacity: 0.8;
+    font-weight: 300;
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Pantalla 2: Inocente */
+  .reveal-emoji { font-size: clamp(4rem, 18vw, 9rem); animation: wobble 2s ease-in-out infinite; }
+  .reveal-title {
+    font-size: clamp(3rem, 15vw, 8rem);
+    font-weight: 900;
+    color: #ff4d6d;
+    text-shadow: 0 0 40px rgba(255, 77, 109, 0.5);
+    margin: 4px 0;
+    letter-spacing: 2px;
+    animation: pop 0.8s ease;
+  }
+  .reveal-text {
+    font-size: clamp(1.1rem, 4.5vw, 1.7rem);
+    font-weight: 300;
+    max-width: 600px;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin-top: 10px;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  .btn {
+    margin-top: 28px;
+    padding: 14px 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+    backdrop-filter: blur(4px);
+  }
+  .btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* Pantalla 3: La lección */
+  #s3 { justify-content: flex-start; padding-top: 7vh; overflow-y: auto; }
+  .lesson-title {
+    font-size: clamp(1.8rem, 7vw, 3rem);
+    font-weight: 800;
+    color: #4dd2ff;
+    text-shadow: 0 0 30px rgba(77, 210, 255, 0.4);
+    margin-bottom: 6px;
+  }
+  .lesson-intro {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    font-weight: 300;
+    opacity: 0.85;
+    max-width: 620px;
+    line-height: 1.5;
+    margin-bottom: 26px;
+  }
+  .tips {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 620px;
+    width: 100%;
+    text-align: left;
+  }
+  .tip {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .tip-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1.3; }
+  .tip-body strong { display: block; margin-bottom: 3px; font-size: 1.05rem; }
+  .tip-body span { font-size: 0.95rem; font-weight: 300; opacity: 0.8; line-height: 1.45; }
+  .lesson-foot {
+    margin: 28px 0 40px;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    font-weight: 300;
+    opacity: 0.9;
+    max-width: 560px;
+    line-height: 1.5;
+  }
+
+  canvas { position: fixed; inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="screen active" id="s1">
+    <div class="glow">¡Feliz Año Nuevo!</div>
+    <div class="year">2027</div>
+    <div class="sub">Que este año te traiga todo lo que deseas ✨</div>
+  </div>
+
+  <div class="screen" id="s2">
+    <div class="reveal-emoji">😜</div>
+    <div class="reveal-title">¡INOCENTE!</div>
+    <div class="reveal-text">Hoy, por ser el Día de los Inocentes,<br>te hice una broma 🎉<br><br>Picaste en el enlace... y menos mal que solo era yo.</div>
+    <button class="btn" id="goLesson">¿Por qué es importante esto? 👇</button>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="lesson-title">Pudo no ser una broma</div>
+    <div class="lesson-intro">Abriste este enlace sin saber a dónde llevaba. Así funciona el <strong>phishing</strong>: un mensaje que parece de alguien de confianza y un link que esconde otra cosa. Esta vez solo había confeti.</div>
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-icon">🔗</div>
+        <div class="tip-body"><strong>Mira a dónde va el enlace</strong><span>La URL puede estar disfrazada o acortada. Antes de tocar, pregúntate: ¿reconozco esta dirección?</span></div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">⏰</div>
+        <div class="tip-body"><strong>Desconfía de la urgencia</strong><span>"Haz clic ya", "tu cuenta será bloqueada", "ganaste un premio". La prisa es la herramienta favorita del engaño.</span></div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📞</div>
+        <div class="tip-body"><strong>Verifica por otro medio</strong><span>Si un familiar te manda un link raro, llámale. Pudieron hackear su cuenta sin que lo sepa.</span></div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔑</div>
+        <div class="tip-body"><strong>Nunca metas tus datos</strong><span>Una página pedía tu contraseña o los datos de tu tarjeta aquí mismo. Ningún banco ni servicio real te los pide por un enlace de mensaje.</span></div>
+      </div>
+    </div>
+    <div class="lesson-foot">Compartir enlaces sin revisar es de lo más común entre adultos. Un segundo de pausa evita la mayoría de los fraudes. 💙</div>
+  </div>
+
+<script>
+// Confeti
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let W, H, pieces = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+const colors = ['#ffd700','#ff4d6d','#4dd2ff','#7cff9a','#ff9a3c','#c77dff'];
+function spawn(n){
+  for(let i=0;i<n;i++){
+    pieces.push({
+      x: Math.random()*W, y: -20 - Math.random()*H*0.4,
+      r: 4 + Math.random()*6, c: colors[Math.random()*colors.length|0],
+      vy: 2 + Math.random()*3, vx: -1.5 + Math.random()*3,
+      rot: Math.random()*6.28, vr: -0.1 + Math.random()*0.2
+    });
+  }
+}
+spawn(160);
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  pieces.forEach(p=>{
+    p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+    if(p.y > H + 20){ p.y = -20; p.x = Math.random()*W; }
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+    ctx.restore();
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Revelar la broma a los 4 segundos
+setTimeout(()=>{
+  document.getElementById('s1').classList.remove('active');
+  document.getElementById('s2').classList.add('active');
+  document.body.style.background = 'radial-gradient(circle at 50% 30%, #3e1a2a 0%, #1f0a14 70%, #100508 100%)';
+  spawn(120);
+}, 3000);
+
+// Ir a la lección
+document.getElementById('goLesson').addEventListener('click', ()=>{
+  document.getElementById('s2').classList.remove('active');
+  document.getElementById('s3').classList.add('active');
+  document.body.style.background = 'radial-gradient(circle at 50% 20%, #0a2a3e 0%, #071420 70%, #04080f 100%)';
+  pieces = [];
+});
+</script>
+
+<!-- Contador de visitas (GoatCounter). Reemplaza TUCODIGO por el que te dé tu panel. -->
+<script data-goatcounter="https://rldjflasjfdlvd.goatcounter.com/"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
